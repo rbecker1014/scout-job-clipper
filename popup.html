@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: #0f172a; color: #e2e8f0;
+    width: 400px; padding: 0;
+    font-size: 13px;
+  }
+  header {
+    background: #1e293b; padding: 12px 16px;
+    border-bottom: 1px solid #334155;
+    display: flex; align-items: center; gap: 10px;
+  }
+  header .logo { font-size: 20px; }
+  header h1 { font-size: 15px; font-weight: 700; color: #f8fafc; }
+  header .sub { font-size: 11px; color: #94a3b8; }
+  .form { padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
+  label { font-size: 11px; color: #94a3b8; display: block; margin-bottom: 3px; }
+  input, select, textarea {
+    width: 100%; background: #1e293b; border: 1px solid #334155;
+    color: #e2e8f0; border-radius: 6px; padding: 6px 9px;
+    font-size: 12px; outline: none;
+  }
+  input:focus, select:focus, textarea:focus { border-color: #38bdf8; }
+  textarea { resize: vertical; min-height: 60px; font-family: inherit; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .row3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+  .actions {
+    padding: 12px 16px;
+    border-top: 1px solid #334155;
+    display: flex; gap: 8px;
+  }
+  button {
+    flex: 1; padding: 8px; border-radius: 6px; border: none;
+    font-size: 13px; font-weight: 600; cursor: pointer; transition: opacity .15s;
+  }
+  button:hover { opacity: .85; }
+  .btn-save { background: #0ea5e9; color: #fff; }
+  .btn-cancel { background: #334155; color: #94a3b8; }
+  .status-msg {
+    margin: 0 16px 12px; padding: 8px 12px; border-radius: 6px;
+    font-size: 12px; display: none;
+  }
+  .status-msg.ok  { background: #14532d; color: #86efac; display: block; }
+  .status-msg.err { background: #450a0a; color: #fca5a5; display: block; }
+  .loading { color: #94a3b8; font-size: 12px; text-align: center; padding: 20px; }
+  .source-badge {
+    font-size: 10px; padding: 2px 7px; border-radius: 10px;
+    background: #334155; color: #94a3b8; margin-left: auto;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">🎯</div>
+  <div>
+    <h1>Scout Job Clipper</h1>
+    <div class="sub">Save this job to your database</div>
+  </div>
+  <div class="source-badge" id="source-badge">—</div>
+</header>
+
+<div class="form" id="form" style="display:none">
+  <div>
+    <label>URL (saved)</label>
+    <input id="f-url" type="text" readonly style="color:#64748b;font-size:11px;cursor:text" />
+  </div>
+  <div>
+    <label>Job Title *</label>
+    <input id="f-title" type="text" placeholder="VP, Head of Data..." />
+  </div>
+  <div class="row">
+    <div>
+      <label>Company *</label>
+      <input id="f-company" type="text" placeholder="Acme Corp" />
+    </div>
+    <div>
+      <label>Source</label>
+      <select id="f-source">
+        <option value="linkedin">LinkedIn</option>
+        <option value="indeed">Indeed</option>
+        <option value="direct">Direct / Career page</option>
+        <option value="greenhouse">Greenhouse</option>
+        <option value="lever">Lever</option>
+        <option value="workday">Workday</option>
+        <option value="other">Other</option>
+      </select>
+    </div>
+  </div>
+  <div class="row">
+    <div>
+      <label>Location</label>
+      <input id="f-location" type="text" placeholder="Remote, San Diego CA…" />
+    </div>
+    <div>
+      <label>Job Type</label>
+      <select id="f-job-type">
+        <option value="">Unknown</option>
+        <option value="Remote">Remote</option>
+        <option value="Hybrid">Hybrid</option>
+        <option value="On-site">On-site</option>
+      </select>
+    </div>
+  </div>
+  <div class="row">
+    <div>
+      <label>Salary</label>
+      <input id="f-salary" type="text" placeholder="$300k – $350k" />
+    </div>
+    <div>
+      <label>Status</label>
+      <select id="f-status">
+        <option value="pass">Pass (interested)</option>
+        <option value="applied">Applied</option>
+        <option value="knockout">Knockout</option>
+      </select>
+    </div>
+  </div>
+  <div>
+    <label>Notes</label>
+    <textarea id="f-notes" placeholder="Recruiter name, referral, anything relevant…"></textarea>
+  </div>
+  <div>
+    <label>Description (snippet)</label>
+    <textarea id="f-description" style="min-height:80px"></textarea>
+  </div>
+</div>
+
+<div class="loading" id="loading">Scraping job details…</div>
+<div class="status-msg" id="status-msg"></div>
+
+<div class="actions">
+  <button class="btn-cancel" id="btn-cancel">Cancel</button>
+  <button class="btn-save" id="btn-save">💾 Save to Jobs DB</button>
+</div>
+
+<script src="popup.js"></script>
+</body>
+</html>

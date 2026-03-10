@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "Scout Job Clipper",
+  "version": "1.1",
+  "description": "Clip job postings directly to your Scout Jobs database",
+  "permissions": ["activeTab", "scripting", "tabs", "storage"],
+  "host_permissions": [
+    "https://scout-jobs-zhs3er52tq-uw.a.run.app/*",
+    "https://api.anthropic.com/*",
+    "<all_urls>"
+  ],
+  "web_accessible_resources": [{"resources": ["scraper.js"], "matches": ["<all_urls>"]}],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Clip this job to Scout DB",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  }
+}
